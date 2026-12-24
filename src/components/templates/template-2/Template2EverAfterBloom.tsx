@@ -711,11 +711,13 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
       {/* Section 2: Ornate Ganesha Arch Invitation */}
       <section id="t2-invite" className="t2-invite">
         <div className="t2-invite__bg-wrap" aria-hidden="true">
-          <img src="/assets/templates/t2/invite-bg.webp" alt="" className="t2-invite__bg" />
+          <img src="/assets/templates/t2/invite-bg.webp" alt="" loading="lazy" decoding="async" className="t2-invite__bg" />
         </div>
         <img
           src="/assets/templates/t2/jhumar.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="t2-invite__jhumar"
         />
 
@@ -739,7 +741,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               {wedding.introMessage ||
                 "we request the honour of your presence at the wedding celebration of"}
             </p>
-            <img src="/assets/templates/t2/lotus.webp" alt="" className="t2-lotus" />
+            <img src="/assets/templates/t2/lotus.webp" alt="" loading="lazy" decoding="async" className="t2-lotus" />
             <div className="t2-invite__names">
               <h2 className={`t2-invite__name ${hasLongNames ? "t2-invite__name--long" : ""}`}>
                 {wedding.groomName}
@@ -755,7 +757,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                 <p className="t2-invite__family">{wedding.brideParents}</p>
               )}
             </div>
-            <img src="/assets/templates/t2/lotus.webp" alt="" className="t2-lotus" />
+            <img src="/assets/templates/t2/lotus.webp" alt="" loading="lazy" decoding="async" className="t2-lotus" />
             <div className="t2-invite__meta">
               <p className="t2-invite__date">{wedding.weddingDateDisplay}</p>
               {wedding.weddingTimeDisplay && (
@@ -838,16 +840,16 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
       {/* Section 3: Our Events */}
       <section id="t2-events" className="t2-events-band">
         <div className="t2-events-decor" aria-hidden="true">
-          <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" className="t2-decor t2-decor--jhoomer-l" />
-          <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" className="t2-decor t2-decor--jhoomer-r" />
-          <img src="/assets/templates/t2/decor-nazar.webp" alt="" className="t2-decor t2-decor--nazar-1" />
-          <img src="/assets/templates/t2/decor-peacock.webp" alt="" className="t2-decor t2-decor--peacock" />
-          <img src="/assets/templates/t2/decor-nazar.webp" alt="" className="t2-decor t2-decor--nazar-2" />
-          <img src="/assets/templates/t2/decor-chandelier.webp" alt="" className="t2-decor t2-decor--chand-l" />
-          <img src="/assets/templates/t2/decor-chandelier.webp" alt="" className="t2-decor t2-decor--chand-r" />
-          <img src="/assets/templates/t2/decor-camel.webp" alt="" className="t2-decor t2-decor--camel" />
-          <img src="/assets/templates/t2/decor-horse.webp" alt="" className="t2-decor t2-decor--horse" />
-          <img src="/assets/templates/t2/decor-nazar.webp" alt="" className="t2-decor t2-decor--nazar-3" />
+          <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-l" />
+          <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-r" />
+          <img src="/assets/templates/t2/decor-nazar.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--nazar-1" />
+          <img src="/assets/templates/t2/decor-peacock.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--peacock" />
+          <img src="/assets/templates/t2/decor-nazar.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--nazar-2" />
+          <img src="/assets/templates/t2/decor-chandelier.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--chand-l" />
+          <img src="/assets/templates/t2/decor-chandelier.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--chand-r" />
+          <img src="/assets/templates/t2/decor-camel.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--camel" />
+          <img src="/assets/templates/t2/decor-horse.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--horse" />
+          <img src="/assets/templates/t2/decor-nazar.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--nazar-3" />
         </div>
 
         <div className="t2-head">
@@ -903,7 +905,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                         aria-hidden="true"
                       />
                       <div className="t2-event__body">
-                        <img src={artUrl} alt={ev.name} className="t2-event__art" />
+                        <img src={artUrl} alt={ev.name} loading="lazy" decoding="async" className="t2-event__art" />
                         <h3
                           className={`t2-event__title ${
                             isLong ? "t2-event__title--long" : ""
@@ -1115,7 +1117,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
 
       {/* Closing Sunset Countdown & Wish Lanterns */}
       <footer id="t2-closing" className="t2-closing">
-        <img src="/assets/templates/t2/sunset-sky.jpg" alt="" className="t2-closing__sky" />
+        <img src="/assets/templates/t2/sunset-sky.jpg" alt="" loading="lazy" decoding="async" className="t2-closing__sky" />
         <div className="t2-closing__wash" />
         <div className="t2-aurora" aria-hidden="true">
           <span className="t2-aurora__blob t2-aurora__blob--1" />
@@ -1147,6 +1149,8 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           <img
             src="/assets/templates/t2/countdown-garland.webp"
             alt="Floral countdown garland"
+            loading="lazy"
+            decoding="async"
             className="t2-finale__garland"
           />
           {[
