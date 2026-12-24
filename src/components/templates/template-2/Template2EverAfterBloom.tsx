@@ -62,6 +62,75 @@ function makePetals(count: number) {
   });
 }
 
+function parseEventDateTimeToUtc(dateLabel: string, timeLabel: string): Date | null {
+  const cleanDate = dateLabel.split("|")[0].replace(/(\d+)(st|nd|rd|th)/i, "$1").trim();
+  const cleanTime = (timeLabel || "11:00 AM").trim();
+  const parsed = new Date(`${cleanDate} ${cleanTime} GMT+0530`);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed;
+}
+
+function formatIcsUtc(date: Date): string {
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function escapeIcsText(text: string): string {
+  return text
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r?\n/g, "\\n");
+}
+
+function downloadAllEventsIcs(wedding: WeddingData) {
+  const now = formatIcsUtc(new Date());
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Wedding Invitation//Save The Date//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:${escapeIcsText(`${wedding.groomName} & ${wedding.brideName} Wedding`)}`,
+  ];
+
+  wedding.events.forEach((ev, idx) => {
+    const start = parseEventDateTimeToUtc(ev.dateLabel, ev.timeLabel);
+    if (!start) return;
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    const location = [ev.venue, ev.address].filter(Boolean).join(", ");
+    const desc = [
+      `${wedding.groomName} & ${wedding.brideName} — Wedding Celebration`,
+      ev.description || "",
+      ev.mapUrl ? `Map: ${ev.mapUrl}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${wedding.slug || "wedding"}-event-${idx + 1}@wedding-invite`,
+      `DTSTAMP:${now}`,
+      `DTSTART:${formatIcsUtc(start)}`,
+      `DTEND:${formatIcsUtc(end)}`,
+      `SUMMARY:${escapeIcsText(ev.name)}`,
+      `LOCATION:${escapeIcsText(location)}`,
+      `DESCRIPTION:${escapeIcsText(desc)}`,
+      "END:VEVENT"
+    );
+  });
+
+  lines.push("END:VCALENDAR");
+  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${wedding.slug || "wedding"}-events.ics`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function getEventArtUrl(ev: WeddingEvent, idx: number): string {
   if (ev.mediaUrl && ev.mediaType !== "video") {
     return ev.mediaUrl;
@@ -624,9 +693,14 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           <p className="t2-hero__date t2-gold-text">
             {wedding.weddingDayDisplay || wedding.weddingDateDisplay}
           </p>
-          <a href="#t2-events" className="t2-hero__cta t2-glass-plate">
+          <button
+            type="button"
+            className="t2-hero__cta t2-glass-plate"
+            style={{ cursor: "pointer" }}
+            onClick={() => downloadAllEventsIcs(wedding)}
+          >
             <span className="t2-gold-text">Save the Date</span>
-          </a>
+          </button>
           <a href="#t2-invite" className="t2-hero__scroll" aria-label="Scroll down">
             <span className="t2-hero__scroll-label">Scroll down</span>
             <ChevronDown size={22} />
