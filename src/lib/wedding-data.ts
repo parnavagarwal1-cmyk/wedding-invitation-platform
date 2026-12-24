@@ -170,7 +170,7 @@ export const WEDDING_DATA: WeddingData = {
   "rsvpPhone": "",
   "rsvpNote": "Let us know if you'll be celebrating with us",
   "footerMessage": "Come celebrate love, traditions, family and forever with us.",
-  "musicUrl": "",
+  "musicUrl": "/assets/audio/abhimanyu-naina-song.mp3",
   "createdAt": "2026-12-24T09:15:59.040335Z",
   "updatedAt": "2026-12-24T09:15:59.040335Z"
 };
