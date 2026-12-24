@@ -873,6 +873,8 @@
   line-height: 1.42;
   color: var(--t2-muted);
   max-width: 96%;
+  white-space: normal;
+  text-wrap: balance;
   margin: 0;
 }
 
@@ -1015,12 +1017,16 @@
 
 .t2-family-card__intro {
   font-family: var(--t2-script);
-  font-size: clamp(1.05rem, 2.8vw, 1.32rem);
+  font-size: clamp(1.02rem, 2.7vw, 1.3rem);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--t2-gold-deep);
   max-width: 34rem;
-  margin: 0;
+  padding: 0 0.75rem;
+  white-space: pre-line;
+  text-wrap: balance;
+  text-align: center;
+  margin: 0 auto;
 }
 
 .t2-family-card__crest {
@@ -1843,9 +1849,9 @@
 
 .t2-plaque {
   position: absolute;
-  top: 59%;
+  top: 57%;
   transform: translate(-50%, -50%);
-  width: 19%;
+  width: 14%;
   text-align: center;
   font-family: var(--t2-cinzel);
   color: var(--t2-rose);
@@ -2102,10 +2108,44 @@
   100% { transform: translateY(-520px) scale(1); opacity: 0; }
 }
 
+.t2-click-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+  overflow: hidden;
+}
+
+.t2-click-petal {
+  position: fixed;
+  border-radius: 60% 40% 55% 45% / 60% 55% 45% 40%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: t2-click-petal-fall var(--dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes t2-click-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.5);
+  }
+  12% {
+    opacity: 0.9;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.15), calc(-50% + 18px))
+      rotate(calc(var(--rot, 0deg) + 45deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + 220px))
+      rotate(calc(var(--rot, 0deg) + 290deg)) scale(0.82);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .t2-lanterns,
   .t2-farewell__lanterns,
   .t2-petals,
+  .t2-click-petals,
   .t2-birds,
   .t2-haze,
   .t2-aurora {

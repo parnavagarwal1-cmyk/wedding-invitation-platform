@@ -18,7 +18,7 @@ export const WEDDING_DATA: WeddingData = {
   "invocationShloka": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   "introEyebrow": "With the heavenly blessings of",
   "heavenlyBlessings": "Late Smt. Geeta Thakur &\nLate Sh. Bhagirath Thakur (Grand parents)",
-  "introMessage": "With immense joy and love, we invite you to be a part of our wedding celebrations as we come together to celebrate love, traditions, family and forever.",
+  "introMessage": "With immense joy and love, we invite you to be\na part of our wedding celebrations as we come\ntogether to celebrate love & family traditions.",
   "storyTitle": "Our Story",
   "storyParagraphs": [
     "Celebrating love, traditions, family and forever in Hoshiarpur, Punjab."
@@ -65,7 +65,7 @@ export const WEDDING_DATA: WeddingData = {
       "venue": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
       "description": "“A sacred and graceful beginning to the wedding celebrations”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "id": "ev-an-2",
@@ -75,17 +75,17 @@ export const WEDDING_DATA: WeddingData = {
       "venue": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
       "description": "“A splash of sunshine, a thousand shades of joy.”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "id": "ev-an-3",
-      "name": "Ramayan Bhakti Samaroh – Bhog, Kirtan & Brahm Bhoj",
+      "name": "Bhakti Samaroh – Bhog, Kirtan & Brahm Bhoj",
       "dateLabel": "24th January 2027 | Lunch & Sangeet",
       "timeLabel": "11:00 AM",
       "venue": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
-      "description": "“An auspicious gathering of devotion, divine blessings, and the eternal grace of Shri Ram.”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "description": "“An auspicious gathering of devotion and the eternal grace of Shri Ram.”",
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "id": "ev-an-4",
@@ -95,7 +95,7 @@ export const WEDDING_DATA: WeddingData = {
       "venue": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
       "description": "“Where melodies meet memories and every heart dances”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "id": "ev-an-5",
@@ -105,7 +105,7 @@ export const WEDDING_DATA: WeddingData = {
       "venue": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
       "description": "“A crown of blessings, a moment of pride, a promise of forever”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "id": "ev-an-6",
@@ -142,13 +142,13 @@ export const WEDDING_DATA: WeddingData = {
   "venueAddress": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
   "venueCity": "Hoshiarpur",
   "venueState": "Punjab, 146001",
-  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001",
+  "googleMapsUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238",
   "venueEmbedQuery": "Thakur House, Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
   "venues": [
     {
       "name": "Thakur House",
       "address": "Street No. 1, New Fatehgarh, Hoshiarpur, Punjab, 146001",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thakur+House+Street+No+1+New+Fatehgarh+Hoshiarpur+Punjab+146001"
+      "mapUrl": "https://maps.app.goo.gl/P7U64hS8xecPAB238"
     },
     {
       "name": "Royal Castle",
@@ -170,7 +170,7 @@ export const WEDDING_DATA: WeddingData = {
   "rsvpPhone": "",
   "rsvpNote": "Let us know if you'll be celebrating with us",
   "footerMessage": "Come celebrate love, traditions, family and forever with us.",
-  "musicUrl": "/assets/audio/abhimanyu-naina-song.mp3",
+  "musicUrl": "/assets/audio/abhimanyu-naina-flute-v2.mp3",
   "createdAt": "2026-12-24T09:15:59.040335Z",
   "updatedAt": "2026-12-24T09:15:59.040335Z"
 };

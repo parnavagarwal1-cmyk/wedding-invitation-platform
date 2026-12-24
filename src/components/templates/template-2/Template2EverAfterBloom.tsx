@@ -252,6 +252,18 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const [videoStarted, setVideoStarted] = useState(false);
   const [openEvents, setOpenEvents] = useState<Record<number, boolean>>({});
   const [wishes, setWishes] = useState<{ id: number; left: string; text: string }[]>([]);
+  const [clickPetals, setClickPetals] = useState<
+    {
+      id: number;
+      x: number;
+      y: number;
+      dx: number;
+      size: number;
+      rot: number;
+      dur: number;
+      color: string;
+    }[]
+  >([]);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // RSVP state (shown when wedding.showRsvp is true)
@@ -269,6 +281,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const farewellRef = useRef<HTMLDivElement>(null);
   const leaveTimerRef = useRef<number | null>(null);
   const wishTimersRef = useRef<number[]>([]);
+  const petalTimersRef = useRef<number[]>([]);
 
   const heroBgRef = useRef<HTMLImageElement>(null);
   const bloomTlRef = useRef<HTMLImageElement>(null);
@@ -395,6 +408,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     return () => {
       if (leaveTimerRef.current !== null) window.clearTimeout(leaveTimerRef.current);
       wishTimersRef.current.forEach((id) => window.clearTimeout(id));
+      petalTimersRef.current.forEach((id) => window.clearTimeout(id));
     };
   }, []);
 
@@ -517,8 +531,62 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
 
   const hasMultipleVenues = Array.isArray(wedding.venues) && wedding.venues.length > 0;
 
+  const handleRootClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (reducedMotion) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("input, textarea, select")) return;
+      const baseId = Date.now() + Math.floor(Math.random() * 1000);
+      const count = 6;
+      const spawned = Array.from({ length: count }, (_, i) => {
+        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+        const spread = 16 + Math.random() * 28;
+        return {
+          id: baseId + i,
+          x: e.clientX + Math.cos(angle) * spread,
+          y: e.clientY + Math.sin(angle) * spread * 0.5,
+          dx: (Math.random() - 0.5) * 90,
+          size: 8 + Math.random() * 6,
+          rot: Math.random() * 360,
+          dur: 2.2 + Math.random() * 1.3,
+          color: PETAL_HUES[i % PETAL_HUES.length],
+        };
+      });
+      setClickPetals((prev) => [...prev.slice(-30), ...spawned]);
+      const spawnedIds = new Set(spawned.map((p) => p.id));
+      const timerId = window.setTimeout(() => {
+        setClickPetals((prev) => prev.filter((p) => !spawnedIds.has(p.id)));
+      }, 3700);
+      petalTimersRef.current.push(timerId);
+    },
+    [reducedMotion]
+  );
+
   return (
-    <div ref={rootRef} className="t2-root">
+    <div ref={rootRef} className="t2-root" onClick={handleRootClick}>
+      {/* Click / Tap Petal Burst */}
+      {clickPetals.length > 0 && (
+        <div className="t2-click-petals" aria-hidden="true">
+          {clickPetals.map((p) => (
+            <span
+              key={p.id}
+              className="t2-click-petal"
+              style={
+                {
+                  left: `${p.x}px`,
+                  top: `${p.y}px`,
+                  width: `${p.size}px`,
+                  height: `${p.size * 0.64}px`,
+                  background: p.color,
+                  "--dx": `${p.dx}px`,
+                  "--rot": `${p.rot}deg`,
+                  "--dur": `${p.dur}s`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
       {/* Intro Envelope Video */}
       {!envelopeRemoved && (
         <div
@@ -738,8 +806,10 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               <p className="t2-invite__blessings">{wedding.heavenlyBlessings}</p>
             )}
             <p className="t2-invite__kicker">
-              {wedding.introMessage ||
-                "we request the honour of your presence at the wedding celebration of"}
+              {(
+                wedding.introMessage ||
+                "we request the honour of your presence at the wedding celebration of"
+              ).replace(/\s*\n\s*/g, " ")}
             </p>
             <img src="/assets/templates/t2/lotus.webp" alt="" loading="lazy" decoding="async" className="t2-lotus" />
             <div className="t2-invite__names">
@@ -1154,12 +1224,12 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
             className="t2-finale__garland"
           />
           {[
-            { left: "17.9%", num: countdown.days, lbl: "Days" },
-            { left: "39.6%", num: countdown.hours, lbl: "Hours" },
-            { left: "60.4%", num: countdown.minutes, lbl: "Minutes" },
-            { left: "81.9%", num: countdown.seconds, lbl: "Seconds" },
+            { left: "17.49%", top: "57.0%", num: countdown.days, lbl: "Days" },
+            { left: "38.73%", top: "57.0%", num: countdown.hours, lbl: "Hours" },
+            { left: "60.20%", top: "57.0%", num: countdown.minutes, lbl: "Minutes" },
+            { left: "81.67%", top: "57.2%", num: countdown.seconds, lbl: "Seconds" },
           ].map((item) => (
-            <div key={item.lbl} className="t2-plaque" style={{ left: item.left }}>
+            <div key={item.lbl} className="t2-plaque" style={{ left: item.left, top: item.top }}>
               <CountdownNum value={item.num} reducedMotion={reducedMotion} />
               <div className="t2-plaque__lbl">{item.lbl}</div>
             </div>
