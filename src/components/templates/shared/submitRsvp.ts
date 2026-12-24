@@ -56,13 +56,5 @@ export async function submitWeddingBlessing(payload: {
   } catch {
     // ignore storage errors
   }
-  await postToSheet({
-    type: "Blessing",
-    name: payload.authorName || "Guest",
-    phone: "",
-    attending: "",
-    guests: "",
-    message: payload.message,
-  });
   return { ok: true };
 }
