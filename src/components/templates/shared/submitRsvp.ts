@@ -33,7 +33,9 @@ export async function submitWeddingRsvp(payload: {
   await postToSheet({
     type: "RSVP",
     name: payload.guestName,
-    phone: payload.phone,
+    phone: payload.phone.trim().startsWith("+")
+      ? `'${payload.phone.trim()}`
+      : payload.phone.trim(),
     attending: payload.attending ? "Yes" : "No",
     guests: payload.attending ? payload.guestCount : 0,
     message: payload.message,
