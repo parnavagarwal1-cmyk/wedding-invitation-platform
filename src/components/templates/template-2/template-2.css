@@ -1404,8 +1404,8 @@
   position: absolute;
   top: 10.5%;
   bottom: 24.5%;
-  left: 13%;
-  right: 13%;
+  left: 15%;
+  right: 15%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1416,16 +1416,6 @@
   transform: translateY(10px);
   transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
-}
-
-.t2-event--left .t2-event__body {
-  left: 16%;
-  right: 11%;
-}
-
-.t2-event--right .t2-event__body {
-  left: 11%;
-  right: 16%;
 }
 
 .t2-event.is-open .t2-event__body {
@@ -1516,7 +1506,8 @@
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--t2-muted);
-  max-width: 15.5rem;
+  max-width: 100%;
+  padding: 0 0.25rem;
 }
 
 .t2-venue-card {
