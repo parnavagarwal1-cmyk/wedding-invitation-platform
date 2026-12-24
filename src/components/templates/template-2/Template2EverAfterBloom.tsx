@@ -180,6 +180,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const [envelopeOpen, setEnvelopeOpen] = useState(Boolean(isPreview));
   const [envelopeRemoved, setEnvelopeRemoved] = useState(Boolean(isPreview));
   const [playingIntro, setPlayingIntro] = useState(false);
+  const [videoStarted, setVideoStarted] = useState(false);
   const [openEvents, setOpenEvents] = useState<Record<number, boolean>>({});
   const [wishes, setWishes] = useState<{ id: number; left: string; text: string }[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -331,6 +332,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const finishEnvelope = useCallback(() => {
     setEnvelopeOpen((already) => (already ? already : true));
     setPlayingIntro(false);
+    setVideoStarted(false);
     document.body.style.overflow = "";
     if (leaveTimerRef.current !== null) window.clearTimeout(leaveTimerRef.current);
     leaveTimerRef.current = window.setTimeout(() => {
@@ -452,8 +454,8 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
       {!envelopeRemoved && (
         <div
           className={`t2-envelope ${playingIntro ? "is-playing" : ""} ${
-            envelopeOpen ? "is-leaving" : ""
-          }`}
+            videoStarted ? "is-video-started" : ""
+          } ${envelopeOpen ? "is-leaving" : ""}`}
         >
           <img
             src="/assets/templates/t2/invite-seal.webp"
@@ -469,19 +471,23 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               playsInline
               preload="auto"
               className="t2-envelope__video"
+              onPlaying={() => setVideoStarted(true)}
               onEnded={finishEnvelope}
               onError={finishEnvelope}
             />
-            {!playingIntro && !envelopeOpen && (
+            {!videoStarted && !envelopeOpen && (
               <button
                 type="button"
-                className={`t2-envelope__trigger ${envelopeReady ? "is-ready" : ""}`}
+                className={`t2-envelope__trigger ${envelopeReady ? "is-ready" : ""} ${
+                  playingIntro ? "is-loading" : ""
+                }`}
                 aria-label="Tap the seal to open wedding invitation"
                 onClick={handleOpenEnvelope}
               >
                 <img
                   src="/assets/templates/t2/invite-seal.webp"
                   alt=""
+                  fetchPriority="high"
                   className="t2-envelope__seal-img"
                 />
                 <span className="t2-envelope__glow" />
@@ -820,36 +826,36 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                       <div
                         className="t2-event__frame"
                         style={{ borderImageSource: `url("${frameImg}")` }}
-                      >
-                        <div className="t2-event__body">
-                          <img src={artUrl} alt={ev.name} className="t2-event__art" />
-                          <h3
-                            className={`t2-event__title ${
-                              isLong ? "t2-event__title--long" : ""
-                            }`}
-                          >
-                            {title}
-                          </h3>
-                          {subtitle && (
-                            <div className="t2-event__subtitle">{subtitle}</div>
-                          )}
-                          <div className="t2-event__date">{dayKey}</div>
-                          <div className="t2-event__time">{ev.timeLabel}</div>
-                          <div className="t2-event__venue">{ev.venue}</div>
-                          {ev.description && (
-                            <div className="t2-event__note">{ev.description}</div>
-                          )}
-                          <a
-                            href={ev.mapUrl || wedding.googleMapsUrl || "#"}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="t2-map-pill"
-                            style={{ marginTop: "0.25rem" }}
-                          >
-                            <MapPin size={12} />
-                            <span>View on Map</span>
-                          </a>
-                        </div>
+                        aria-hidden="true"
+                      />
+                      <div className="t2-event__body">
+                        <img src={artUrl} alt={ev.name} className="t2-event__art" />
+                        <h3
+                          className={`t2-event__title ${
+                            isLong ? "t2-event__title--long" : ""
+                          }`}
+                        >
+                          {title}
+                        </h3>
+                        {subtitle && (
+                          <div className="t2-event__subtitle">{subtitle}</div>
+                        )}
+                        <div className="t2-event__date">{dayKey}</div>
+                        <div className="t2-event__time">{ev.timeLabel}</div>
+                        <div className="t2-event__venue">{ev.venue}</div>
+                        {ev.description && (
+                          <div className="t2-event__note">{ev.description}</div>
+                        )}
+                        <a
+                          href={ev.mapUrl || wedding.googleMapsUrl || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="t2-map-pill"
+                          style={{ marginTop: "0.2rem" }}
+                        >
+                          <MapPin size={12} />
+                          <span>View on Map</span>
+                        </a>
                       </div>
                     </div>
                   </div>
