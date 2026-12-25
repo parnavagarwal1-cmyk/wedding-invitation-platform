@@ -1248,19 +1248,6 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                     {submitting ? "Sending..." : attending ? "Send RSVP" : "Send my regrets"}
                   </span>
                 </button>
-                {whatsappNumber && (
-                  <div style={{ textAlign: "center", marginTop: "0.25rem", fontSize: "0.9rem", color: "var(--t2-muted)" }}>
-                    Or RSVP directly on{" "}
-                    <a
-                      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Namaste! I would like to RSVP for ${wedding.groomName} & ${wedding.brideName}'s wedding.`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "var(--t2-primary)", fontWeight: 700, textDecoration: "underline" }}
-                    >
-                      WhatsApp ({wedding.rsvpPhone})
-                    </a>
-                  </div>
-                )}
               </form>
             ) : rsvpResult === "yes" ? (
               <div style={{ textAlign: "center", padding: "1.5rem 0.5rem", position: "relative", zIndex: 2 }}>
