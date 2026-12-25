@@ -5,7 +5,7 @@ import { ChevronDown, Heart, MapPin, Music2, Send } from "lucide-react";
 import type { FamilyBlessingGroup, WeddingData, WeddingEvent } from "@/types/wedding";
 import { useCountdown } from "../shared/useCountdown";
 import { useBgMusic } from "../shared/useBgMusic";
-import { submitWeddingBlessing, submitWeddingRsvp } from "../shared/submitRsvp";
+import { submitWeddingBlessing } from "../shared/submitRsvp";
 import "./template-2.css";
 
 interface Props {
@@ -489,27 +489,16 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(parts.join("\n"))}`;
   };
 
-  const handleRsvpSubmit = async (e: React.FormEvent) => {
+  const handleRsvpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestName.trim() || !phone.trim()) return;
     if (attending && (!guestCount.trim() || Number(guestCount) < 1)) return;
-    const finalGuestCount = attending ? Math.max(1, Number(guestCount) || 1) : 0;
-    setSubmitting(true);
-    try {
-      await submitWeddingRsvp({
-        weddingId: wedding.id,
-        guestName: guestName.trim(),
-        phone: phone.trim(),
-        attending,
-        guestCount: finalGuestCount,
-        message: message.trim(),
-      });
-      setRsvpResult(attending ? "yes" : "no");
-    } catch {
-      setRsvpResult(attending ? "yes" : "no");
-    } finally {
-      setSubmitting(false);
+    const waUrl = buildWhatsappRsvpUrl();
+    if (waUrl) {
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
+    setSubmitting(false);
+    setRsvpResult(attending ? "yes" : "no");
   };
 
   const handleRegretLantern = () => {
