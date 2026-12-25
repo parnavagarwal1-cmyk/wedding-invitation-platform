@@ -271,10 +271,6 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const [phone, setPhone] = useState("");
   const [attending, setAttending] = useState(true);
   const [guestCount, setGuestCount] = useState("");
-  const [selectedEvents, setSelectedEvents] = useState<string[]>(() =>
-    wedding.events.map((ev) => splitEventName(ev.name).title)
-  );
-  const [eventError, setEventError] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [rsvpResult, setRsvpResult] = useState<"idle" | "yes" | "no">("idle");
@@ -480,55 +476,14 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const whatsappNumber =
     whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits;
 
-  const eventOptionLabels = useMemo(
-    () =>
-      wedding.events.map((ev) => ({
-        key: splitEventName(ev.name).title,
-        title: splitEventName(ev.name).title,
-        meta: `${splitDateHeading(ev.dateLabel).dayKey}, ${ev.timeLabel}`,
-      })),
-    [wedding.events]
-  );
-
-  const allEventsSelected =
-    eventOptionLabels.length > 0 &&
-    eventOptionLabels.every((opt) => selectedEvents.includes(opt.key));
-
-  const toggleAllEvents = () => {
-    setEventError("");
-    if (allEventsSelected) {
-      setSelectedEvents([]);
-    } else {
-      setSelectedEvents(eventOptionLabels.map((opt) => opt.key));
-    }
-  };
-
-  const toggleSingleEvent = (key: string) => {
-    setEventError("");
-    setSelectedEvents((prev) =>
-      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
-    );
-  };
-
   const buildWhatsappRsvpUrl = () => {
     if (!whatsappNumber) return "";
-    const chosenSummary = allEventsSelected
-      ? `All Events (${eventOptionLabels.length})`
-      : eventOptionLabels
-          .filter((opt) => selectedEvents.includes(opt.key))
-          .map((opt) => `• ${opt.title} (${opt.meta})`)
-          .join("\n");
     const parts = [
       `Namaste! RSVP for ${wedding.groomName} & ${wedding.brideName}'s wedding:`,
       guestName.trim() ? `Name: ${guestName.trim()}` : "",
       phone.trim() ? `Phone: ${phone.trim()}` : "",
       `Attending: ${attending ? "Yes" : "No"}`,
       attending && guestCount.trim() ? `Guests: ${guestCount.trim()}` : "",
-      attending && chosenSummary
-        ? allEventsSelected
-          ? `Events: ${chosenSummary}`
-          : `Events:\n${chosenSummary}`
-        : "",
       message.trim() ? `Message: ${message.trim()}` : "",
     ].filter(Boolean);
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(parts.join("\n"))}`;
@@ -538,11 +493,6 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     e.preventDefault();
     if (!guestName.trim() || !phone.trim()) return;
     if (attending && (!guestCount.trim() || Number(guestCount) < 1)) return;
-    if (attending && selectedEvents.length === 0) {
-      setEventError("Please select at least one event.");
-      return;
-    }
-    setEventError("");
     const waUrl = buildWhatsappRsvpUrl();
     if (waUrl) {
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -1176,62 +1126,18 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                   </div>
                 </div>
                 {attending && (
-                  <>
-                    <div className="t2-field">
-                      <label>Number of guests</label>
-                      <input
-                        type="number"
-                        min={1}
-                        inputMode="numeric"
-                        required
-                        value={guestCount}
-                        onChange={(e) => setGuestCount(e.target.value)}
-                        placeholder="Enter number of guests"
-                      />
-                    </div>
-                    <div className="t2-field">
-                      <label>Which events will you attend?</label>
-                      <div className="t2-event-checks">
-                        <label
-                          className={`t2-event-check t2-event-check--all ${
-                            allEventsSelected ? "is-checked" : ""
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={allEventsSelected}
-                            onChange={toggleAllEvents}
-                          />
-                          <span className="t2-event-check__text">
-                            <strong>All Events</strong>
-                            <span>All {eventOptionLabels.length} celebrations</span>
-                          </span>
-                        </label>
-                        {eventOptionLabels.map((opt) => {
-                          const checked = selectedEvents.includes(opt.key);
-                          return (
-                            <label
-                              key={opt.key}
-                              className={`t2-event-check ${checked ? "is-checked" : ""}`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() => toggleSingleEvent(opt.key)}
-                              />
-                              <span className="t2-event-check__text">
-                                <strong>{opt.title}</strong>
-                                <span>{opt.meta}</span>
-                              </span>
-                            </label>
-                          );
-                        })}
-                      </div>
-                      {eventError && (
-                        <p className="t2-event-check__error">{eventError}</p>
-                      )}
-                    </div>
-                  </>
+                  <div className="t2-field">
+                    <label>Number of guests</label>
+                    <input
+                      type="number"
+                      min={1}
+                      inputMode="numeric"
+                      required
+                      value={guestCount}
+                      onChange={(e) => setGuestCount(e.target.value)}
+                      placeholder="Enter number of guests"
+                    />
+                  </div>
                 )}
                 <div className="t2-field">
                   <label>A message for us</label>
