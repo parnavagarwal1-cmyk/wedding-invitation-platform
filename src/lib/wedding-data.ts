@@ -113,9 +113,9 @@ export const WEDDING_DATA: WeddingData = {
       "dateLabel": "25th January 2027 | The Wedding",
       "timeLabel": "7:00 PM",
       "venue": "Royal Castle",
-      "address": "Hoshiarpur, Punjab",
+      "address": "Una, Himachal Pradesh",
       "description": "“With music in the air and celebration in every step”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Castle+Hoshiarpur+Punjab"
+      "mapUrl": "https://www.google.com/search?client=safari&hs=3fZW&sca_esv=376b4a9ab72b7ba1&hl=en-in&sxsrf=AKL5yDhW4Ogj7UEFPz69m1qxCqGYI4MdlQ%3A1798110377482&kgmid=%2Fg%2F11k4y9n4qn&q=Royal%20Castle&shem=dlvs1%2Cepsd1%2Cltae%2Crimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Funi%2Fm1%2F3&kgs=00b00fc83c5ba0db"
     },
     {
       "id": "ev-an-7",
@@ -123,9 +123,9 @@ export const WEDDING_DATA: WeddingData = {
       "dateLabel": "25th January 2027 | The Wedding",
       "timeLabel": "10:00 PM",
       "venue": "Royal Castle",
-      "address": "Hoshiarpur, Punjab",
+      "address": "Una, Himachal Pradesh",
       "description": "“Two souls, one sacred promise, a lifetime of togetherness”",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Castle+Hoshiarpur+Punjab"
+      "mapUrl": "https://www.google.com/search?client=safari&hs=3fZW&sca_esv=376b4a9ab72b7ba1&hl=en-in&sxsrf=AKL5yDhW4Ogj7UEFPz69m1qxCqGYI4MdlQ%3A1798110377482&kgmid=%2Fg%2F11k4y9n4qn&q=Royal%20Castle&shem=dlvs1%2Cepsd1%2Cltae%2Crimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Funi%2Fm1%2F3&kgs=00b00fc83c5ba0db"
     },
     {
       "id": "ev-an-8",
@@ -152,8 +152,8 @@ export const WEDDING_DATA: WeddingData = {
     },
     {
       "name": "Royal Castle",
-      "address": "Hoshiarpur, Punjab",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Royal+Castle+Hoshiarpur+Punjab"
+      "address": "Una, Himachal Pradesh",
+      "mapUrl": "https://www.google.com/search?client=safari&hs=3fZW&sca_esv=376b4a9ab72b7ba1&hl=en-in&sxsrf=AKL5yDhW4Ogj7UEFPz69m1qxCqGYI4MdlQ%3A1798110377482&kgmid=%2Fg%2F11k4y9n4qn&q=Royal%20Castle&shem=dlvs1%2Cepsd1%2Cltae%2Crimspwouoe&shndl=30&source=sh%2Fx%2Floc%2Funi%2Fm1%2F3&kgs=00b00fc83c5ba0db"
     },
     {
       "name": "Garden Court",
