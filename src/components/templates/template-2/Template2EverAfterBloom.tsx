@@ -270,7 +270,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
   const [attending, setAttending] = useState(true);
-  const [guestCount, setGuestCount] = useState(1);
+  const [guestCount, setGuestCount] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [rsvpResult, setRsvpResult] = useState<"idle" | "yes" | "no">("idle");
@@ -472,9 +472,28 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     [wedding.id, guestName]
   );
 
+  const whatsappDigits = (wedding.rsvpPhone || "").replace(/\D/g, "");
+  const whatsappNumber =
+    whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits;
+
+  const buildWhatsappRsvpUrl = () => {
+    if (!whatsappNumber) return "";
+    const parts = [
+      `Namaste! RSVP for ${wedding.groomName} & ${wedding.brideName}'s wedding:`,
+      guestName.trim() ? `Name: ${guestName.trim()}` : "",
+      phone.trim() ? `Phone: ${phone.trim()}` : "",
+      `Attending: ${attending ? "Yes" : "No"}`,
+      attending && guestCount.trim() ? `Guests: ${guestCount.trim()}` : "",
+      message.trim() ? `Message: ${message.trim()}` : "",
+    ].filter(Boolean);
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(parts.join("\n"))}`;
+  };
+
   const handleRsvpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestName.trim() || !phone.trim()) return;
+    if (attending && (!guestCount.trim() || Number(guestCount) < 1)) return;
+    const finalGuestCount = attending ? Math.max(1, Number(guestCount) || 1) : 0;
     setSubmitting(true);
     try {
       await submitWeddingRsvp({
@@ -482,7 +501,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
         guestName: guestName.trim(),
         phone: phone.trim(),
         attending,
-        guestCount,
+        guestCount: finalGuestCount,
         message: message.trim(),
       });
       setRsvpResult(attending ? "yes" : "no");
@@ -1123,9 +1142,11 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                     <input
                       type="number"
                       min={1}
-                      max={10}
+                      inputMode="numeric"
+                      required
                       value={guestCount}
-                      onChange={(e) => setGuestCount(Number(e.target.value) || 1)}
+                      onChange={(e) => setGuestCount(e.target.value)}
+                      placeholder="Enter number of guests"
                     />
                   </div>
                 )}
@@ -1144,6 +1165,19 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                     {submitting ? "Sending..." : attending ? "Send RSVP" : "Send my regrets"}
                   </span>
                 </button>
+                {whatsappNumber && (
+                  <div style={{ textAlign: "center", marginTop: "0.25rem", fontSize: "0.9rem", color: "var(--t2-muted)" }}>
+                    Or RSVP directly on{" "}
+                    <a
+                      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Namaste! I would like to RSVP for ${wedding.groomName} & ${wedding.brideName}'s wedding.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "var(--t2-primary)", fontWeight: 700, textDecoration: "underline" }}
+                    >
+                      WhatsApp ({wedding.rsvpPhone})
+                    </a>
+                  </div>
+                )}
               </form>
             ) : rsvpResult === "yes" ? (
               <div style={{ textAlign: "center", padding: "1.5rem 0.5rem", position: "relative", zIndex: 2 }}>
@@ -1154,9 +1188,23 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                 <p style={{ color: "var(--t2-muted)", marginBottom: "1.25rem" }}>
                   Your reply is safely with us. We cannot wait to see you there.
                 </p>
-                <button type="button" className="t2-choice t2-reply__again" onClick={() => setRsvpResult("idle")}>
-                  Send another response
-                </button>
+                <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                  {whatsappNumber && (
+                    <a
+                      href={buildWhatsappRsvpUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="t2-choice is-active"
+                      style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+                    >
+                      <Send size={13} />
+                      <span>Confirm on WhatsApp</span>
+                    </a>
+                  )}
+                  <button type="button" className="t2-choice t2-reply__again" onClick={() => setRsvpResult("idle")}>
+                    Send another response
+                  </button>
+                </div>
               </div>
             ) : (
               <div style={{ textAlign: "center", padding: "1.5rem 0.5rem", position: "relative", zIndex: 2 }}>
@@ -1168,6 +1216,18 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
                   If your plans ever change, your seat will always be here for you.
                 </p>
                 <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                  {whatsappNumber && (
+                    <a
+                      href={buildWhatsappRsvpUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="t2-choice is-active"
+                      style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+                    >
+                      <Send size={13} />
+                      <span>Send on WhatsApp</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="t2-choice is-active t2-reply__lantern"

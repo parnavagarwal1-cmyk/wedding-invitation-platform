@@ -167,7 +167,7 @@ export const WEDDING_DATA: WeddingData = {
   "journeyFromCode": "HSP",
   "journeyToCity": "Hoshiarpur",
   "journeyToCode": "HSP",
-  "rsvpPhone": "",
+  "rsvpPhone": "+91 6239462988",
   "rsvpNote": "Let us know if you'll be celebrating with us",
   "footerMessage": "Come celebrate love, traditions, family and forever with us.",
   "musicUrl": "/assets/audio/abhimanyu-naina-flute-v2.mp3",
