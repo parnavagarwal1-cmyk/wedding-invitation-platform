@@ -90,7 +90,7 @@ function downloadAllEventsIcs(wedding: WeddingData) {
     "PRODID:-//Wedding Invitation//Save The Date//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    `X-WR-CALNAME:${escapeIcsText(`${wedding.groomName} & ${wedding.brideName} Wedding`)}`,
+    `X-WR-CALNAME:${escapeIcsText(`${wedding.groomName} weds ${wedding.brideName} Wedding`)}`,
   ];
 
   wedding.events.forEach((ev, idx) => {
@@ -99,7 +99,7 @@ function downloadAllEventsIcs(wedding: WeddingData) {
     const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
     const location = [ev.venue, ev.address].filter(Boolean).join(", ");
     const desc = [
-      `${wedding.groomName} & ${wedding.brideName} — Wedding Celebration`,
+      `${wedding.groomName} weds ${wedding.brideName} — Wedding Celebration`,
       ev.description || "",
       ev.mapUrl ? `Map: ${ev.mapUrl}` : "",
     ]
@@ -479,7 +479,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
   const buildWhatsappRsvpUrl = () => {
     if (!whatsappNumber) return "";
     const parts = [
-      `Namaste! RSVP for ${wedding.groomName} & ${wedding.brideName}'s wedding:`,
+      `Namaste! RSVP for ${wedding.groomName} weds ${wedding.brideName}'s wedding:`,
       guestName.trim() ? `Name: ${guestName.trim()}` : "",
       phone.trim() ? `Phone: ${phone.trim()}` : "",
       `Attending: ${attending ? "Yes" : "No"}`,
@@ -759,10 +759,10 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
 
         <div ref={heroContentRef} className="t2-hero__content">
           <div className="t2-hero__invocation" aria-label="Shree Ganeshay Namah" />
-          <p className="t2-hero__kicker">Together with our families</p>
+          <p className="t2-hero__kicker">A Sacred Union, A Timeless Blessing</p>
           <h1 className={`t2-hero__names ${hasLongNames ? "t2-hero__names--long" : ""}`}>
             <span>{wedding.groomName}</span>
-            <span className="t2-hero__amp">&amp;</span>
+            <span className="t2-hero__amp">weds</span>
             <span>{wedding.brideName}</span>
           </h1>
           <div className="t2-hero__rule" />
@@ -827,7 +827,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
               {wedding.groomParents && (
                 <p className="t2-invite__family">{wedding.groomParents}</p>
               )}
-              <span className="t2-invite__amp">&amp;</span>
+              <span className="t2-invite__amp">weds</span>
               <h2 className={`t2-invite__name ${hasLongNames ? "t2-invite__name--long" : ""}`}>
                 {wedding.brideName}
               </h2>
@@ -1316,7 +1316,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
             ) : (
               <>
                 <div style={{ fontFamily: "var(--t2-display)", fontSize: "clamp(1.35rem, 4vw, 1.65rem)", margin: "0.2rem 0" }}>
-                  {wedding.groomName} &amp; {wedding.brideName}
+                  {wedding.groomName} weds {wedding.brideName}
                 </div>
                 <div style={{ fontStyle: "italic", color: "var(--t2-muted)" }}>&amp; Our Families</div>
               </>
