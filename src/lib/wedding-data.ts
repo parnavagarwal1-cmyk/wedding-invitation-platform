@@ -18,7 +18,7 @@ export const WEDDING_DATA: WeddingData = {
   "invocationShloka": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   "introEyebrow": "With the heavenly blessings of",
   "heavenlyBlessings": "Late Smt. Geeta Thakur &\nLate Sh. Bhagirath Thakur (Grand parents)",
-  "introMessage": "With immense joy and love, we invite you to be\na part of our wedding celebrations as we come\ntogether to celebrate love & family traditions.",
+  "introMessage": "With immense joy and love, we invite you to be a part of our wedding celebrations as we come together to celebrate love & family traditions.",
   "storyTitle": "Our Story",
   "storyParagraphs": [
     "Celebrating love, traditions, family and forever in Hoshiarpur, Punjab."

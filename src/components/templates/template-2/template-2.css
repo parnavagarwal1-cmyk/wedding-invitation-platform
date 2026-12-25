@@ -1032,9 +1032,11 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  max-width: 39rem;
+  max-width: 34rem;
+  width: 100%;
+  box-sizing: border-box;
   padding: 0 0.5rem;
-  white-space: pre-line;
+  white-space: normal;
   text-wrap: balance;
   text-align: center;
   margin: 0 auto;
