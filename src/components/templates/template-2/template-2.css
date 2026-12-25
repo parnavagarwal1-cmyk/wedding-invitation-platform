@@ -1684,6 +1684,78 @@
   border-color: var(--t2-primary);
 }
 
+.t2-event-checks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.t2-event-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in oklab, var(--t2-gold) 38%, transparent);
+  background: color-mix(in oklab, var(--t2-ivory) 78%, transparent);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  margin-bottom: 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.t2-event-check.is-checked {
+  border-color: var(--t2-primary);
+  background: color-mix(in oklab, var(--t2-blush) 28%, var(--t2-ivory));
+}
+
+.t2-event-check--all {
+  border-width: 1.5px;
+  border-color: color-mix(in oklab, var(--t2-gold-deep) 55%, transparent);
+  background: color-mix(in oklab, var(--t2-peach) 24%, var(--t2-ivory));
+  margin-bottom: 0.15rem !important;
+}
+
+.t2-event-check input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--t2-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.t2-event-check__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  font-family: var(--t2-script);
+  color: var(--t2-primary);
+}
+
+.t2-event-check__text strong {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.t2-event-check__text span {
+  font-family: var(--t2-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--t2-muted);
+}
+
+.t2-event-check__error {
+  margin: 0.35rem 0 0;
+  font-family: var(--t2-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--t2-rose);
+}
+
 .t2-btn-solid {
   width: 100%;
   display: inline-flex;
