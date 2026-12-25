@@ -858,58 +858,115 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
           </div>
         </div>
 
-        {/* Royal Gold-Bordered Family Blessings Card */}
+        {/* Classic Ivory & Gold Floral Family Blessings Card */}
         {hasFamilyCard && (
           <div className="t2-family-card" data-reveal="">
             <div className="t2-family-card__inner">
-              {wedding.introMessage && (
-                <p className="t2-family-card__intro">{wedding.introMessage}</p>
-              )}
+              <img
+                src="/assets/templates/t2/bougainvillea.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="t2-family-card__floral t2-family-card__floral--tl"
+              />
+              <img
+                src="/assets/templates/t2/bougainvillea.webp"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="t2-family-card__floral t2-family-card__floral--br"
+              />
+              <span className="t2-family-card__corner t2-family-card__corner--tr" aria-hidden="true" />
+              <span className="t2-family-card__corner t2-family-card__corner--bl" aria-hidden="true" />
 
-              {wedding.monogramUrl && (
+              <div className="t2-family-card__content">
                 <img
-                  src={wedding.monogramUrl}
-                  alt={wedding.ceremonyTitle || "Wedding monogram"}
-                  className="t2-family-card__crest"
+                  src="/assets/templates/t2/lotus.webp"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="t2-family-card__lotus"
                 />
-              )}
 
-              {hasFamilyColumns && (
-                <div className="t2-family-cols">
-                  <div className="t2-family-col">
-                    <h3 className="t2-family-col__name">{wedding.groomName}</h3>
-                    {groomGroups.map((g, i) => (
-                      <div key={i} className="t2-family-group">
-                        <div className="t2-family-group__label">{g.label}</div>
-                        <p className="t2-family-group__members">{g.members}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="t2-family-col">
-                    <h3 className="t2-family-col__name">{wedding.brideName}</h3>
-                    {brideGroups.map((g, i) => (
-                      <div key={i} className="t2-family-group">
-                        <div className="t2-family-group__label">{g.label}</div>
-                        <p className="t2-family-group__members">{g.members}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                {wedding.introMessage && (
+                  <p className="t2-family-card__intro">{wedding.introMessage}</p>
+                )}
 
-              {generalGroups.length > 0 && (
-                <div className="t2-family-regards">
-                  {hasFamilyColumns && <div className="t2-family-rule" />}
-                  {generalGroups.map((g, i) => (
-                    <div key={i} className="t2-family-group">
-                      <div className="t2-family-group__label t2-family-group__label--gold">
-                        {g.label}
-                      </div>
-                      <p className="t2-family-group__members">{g.members}</p>
+                <img
+                  src="/assets/templates/t2/gold-flourish.webp"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="t2-family-card__flourish"
+                />
+
+                {wedding.monogramUrl && (
+                  <img
+                    src={wedding.monogramUrl}
+                    alt={wedding.ceremonyTitle || "Wedding monogram"}
+                    className="t2-family-card__crest"
+                  />
+                )}
+
+                {hasFamilyColumns && (
+                  <div className="t2-family-cols">
+                    <div className="t2-family-col">
+                      <h3 className="t2-family-col__name">{wedding.groomName}</h3>
+                      {groomGroups.map((g, i) => (
+                        <div key={i} className="t2-family-group">
+                          <div className="t2-family-group__label">{g.label}</div>
+                          <p className="t2-family-group__members">{g.members}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              )}
+                    <div className="t2-family-col">
+                      <h3 className="t2-family-col__name">{wedding.brideName}</h3>
+                      {brideGroups.map((g, i) => (
+                        <div key={i} className="t2-family-group">
+                          <div className="t2-family-group__label">{g.label}</div>
+                          <p className="t2-family-group__members">{g.members}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {generalGroups.length > 0 && (
+                  <div className="t2-family-regards">
+                    {hasFamilyColumns && (
+                      <img
+                        src="/assets/templates/t2/gold-flourish.webp"
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="t2-family-card__flourish t2-family-card__flourish--sm"
+                      />
+                    )}
+                    {generalGroups.map((g, i) => (
+                      <div key={i} className="t2-family-group">
+                        <div className="t2-family-group__label t2-family-group__label--gold">
+                          {g.label}
+                        </div>
+                        <p className="t2-family-group__members">{g.members}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <img
+                  src="/assets/templates/t2/gold-flourish.webp"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="t2-family-card__flourish t2-family-card__flourish--sm"
+                />
+              </div>
             </div>
           </div>
         )}
