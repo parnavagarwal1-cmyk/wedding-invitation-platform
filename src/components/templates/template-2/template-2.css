@@ -414,6 +414,11 @@
   z-index: 3;
 }
 
+.t2-lanterns--ambient {
+  z-index: 1;
+  opacity: 0.48;
+}
+
 .t2-lantern {
   position: absolute;
   animation: t2-lantern-climb var(--dur) linear infinite;
@@ -1673,6 +1678,8 @@
 
 /* Optional RSVP Section */
 .t2-rsvp-band {
+  position: relative;
+  overflow: hidden;
   padding: 5.5rem 1.25rem;
   background: linear-gradient(
     180deg,
@@ -1681,6 +1688,12 @@
     color-mix(in oklab, var(--t2-peach) 28%, var(--t2-ivory)) 75%,
     var(--t2-ivory) 100%
   );
+}
+
+.t2-rsvp-band > .t2-head,
+.t2-rsvp-band > .t2-reply {
+  position: relative;
+  z-index: 2;
 }
 
 .t2-reply {

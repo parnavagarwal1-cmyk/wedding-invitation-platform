@@ -34,11 +34,12 @@ function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
 }
 
-function makeLanterns(count: number, travel: number) {
+function makeLanterns(count: number, travel: number, seedOffset = 0) {
   return Array.from({ length: count }, (_, i) => {
-    const r = ((i * 9301 + 49297) % 233280) / 233280;
-    const left = 4 + ((i * 11.3 + r * 17) % 90);
-    const bottom = (i * 23 + r * 30) % 72;
+    const k = i + seedOffset * 17;
+    const r = ((k * 9301 + 49297) % 233280) / 233280;
+    const left = 4 + ((k * 11.3 + r * 17) % 90);
+    const bottom = (k * 23 + r * 30) % 72;
     const width = 18 + r * 44;
     const opacity = 0.55 + r * 0.45;
     const climb = (100 - bottom + 18) * travel;
@@ -46,6 +47,39 @@ function makeLanterns(count: number, travel: number) {
     const dur = 22 + r * 18;
     return { i, left, bottom, width, opacity, climb, drift, dur };
   });
+}
+
+type LanternSpec = ReturnType<typeof makeLanterns>[number];
+
+function renderLanternLayer(list: LanternSpec[], className = "t2-lanterns", lazy = false) {
+  return (
+    <div className={className} aria-hidden="true">
+      {list.map((l) => (
+        <span
+          key={l.i}
+          className="t2-lantern"
+          style={
+            {
+              left: `${l.left}%`,
+              bottom: `${l.bottom}%`,
+              width: l.width,
+              opacity: l.opacity,
+              "--dur": `${l.dur}s`,
+              "--climb": l.climb,
+              "--drift": l.drift,
+            } as React.CSSProperties
+          }
+        >
+          <img
+            src="/assets/templates/t2/lantern.webp"
+            alt=""
+            loading={lazy ? "lazy" : undefined}
+            decoding="async"
+          />
+        </span>
+      ))}
+    </div>
+  );
 }
 
 function makePetals(count: number) {
@@ -293,8 +327,11 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
     wedding.musicUrl || "/assets/audio/radha-krishna.mp3"
   );
 
-  const heroLanterns = useMemo(() => makeLanterns(10, 1.1), []);
-  const farewellLanterns = useMemo(() => makeLanterns(7, 1.05), []);
+  const heroLanterns = useMemo(() => makeLanterns(18, 1.1, 0), []);
+  const inviteLanterns = useMemo(() => makeLanterns(8, 1.05, 1), []);
+  const eventsLanterns = useMemo(() => makeLanterns(12, 1.08, 2), []);
+  const rsvpLanterns = useMemo(() => makeLanterns(6, 1.05, 3), []);
+  const farewellLanterns = useMemo(() => makeLanterns(14, 1.05, 4), []);
   const heroPetals = useMemo(() => makePetals(14), []);
 
   useEffect(() => {
@@ -789,6 +826,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
         <div className="t2-invite__bg-wrap" aria-hidden="true">
           <img src="/assets/templates/t2/invite-bg.webp" alt="" loading="lazy" decoding="async" className="t2-invite__bg" />
         </div>
+        {renderLanternLayer(inviteLanterns, "t2-lanterns t2-lanterns--ambient", true)}
         <img
           src="/assets/templates/t2/jhumar.webp"
           alt=""
@@ -974,6 +1012,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
 
       {/* Section 3: Our Events */}
       <section id="t2-events" className="t2-events-band">
+        {renderLanternLayer(eventsLanterns, "t2-lanterns t2-lanterns--ambient", true)}
         <div className="t2-events-decor" aria-hidden="true">
           <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-l" />
           <img src="/assets/templates/t2/decor-jhoomer.webp" alt="" loading="lazy" decoding="async" className="t2-decor t2-decor--jhoomer-r" />
@@ -1123,6 +1162,7 @@ export function Template2EverAfterBloom({ wedding, isPreview }: Props) {
       {/* Optional RSVP Section (enabled via wedding.showRsvp) */}
       {wedding.showRsvp && (
         <section id="t2-rsvp" className="t2-rsvp-band">
+          {renderLanternLayer(rsvpLanterns, "t2-lanterns t2-lanterns--ambient", true)}
           <div className="t2-head">
             <h2 className="t2-head__title" data-reveal="short" style={{ transitionDelay: ".08s" }}>
               Will you come?
